@@ -42,7 +42,8 @@ struct Index {
 
   aboutToAppear(): void {
     this.refresh();
-    this.timer = setInterval(() => this.refresh(), 1000);
+    const filesDir: string = (this.getUIContext().getHostContext() as common.UIAbilityContext).filesDir;
+    this.timer = setInterval(() => { this.status = loadState(filesDir); }, 1000);
   }
   onPageShow(): void {
     this.refresh();
